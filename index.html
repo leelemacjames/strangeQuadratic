@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Solving (x − 18)(x + 28) = 47 without expanding</title>
+  <style>
+    :root { --bg:#0b1020; --card:#121a33; --ink:#e8ecff; --muted:#b8c1ff; --accent:#7aa2ff; --line:#22305c; }
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 0%, #18224a 0%, var(--bg) 55%);
+      color:var(--ink); line-height:1.45;
+      padding:24px;
+    }
+    .wrap{ max-width: 880px; margin: 0 auto; }
+    h1{ font-size: 1.35rem; margin: 0 0 12px; }
+    .card{
+      background: color-mix(in oklab, var(--card), #000 10%);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.28);
+      margin: 14px 0;
+    }
+    .q{
+      font-size: 1.15rem;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.04);
+      border: 1px dashed rgba(255,255,255,.20);
+      border-radius: 12px;
+      margin: 8px 0 0;
+    }
+    .math{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    details{ border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
+    summary{
+      cursor:pointer;
+      font-weight:700;
+      color: var(--ink);
+      list-style:none;
+      display:flex; align-items:center; gap:10px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    summary::before{
+      content:"▶";
+      font-size: .9rem;
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    details[open] summary::before{ content:"▼"; }
+    .hint{ color: var(--muted); margin: 10px 0; }
+    .step{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:12px;
+      padding:12px;
+      margin: 10px 0;
+    }
+    button{
+      background: linear-gradient(180deg, #7aa2ff, #4b74ff);
+      color:#07102b;
+      border:0;
+      padding:10px 12px;
+      border-radius: 12px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(122,162,255,.25);
+    }
+    button:active{ transform: translateY(1px); }
+    .answers{
+      display:none;
+      margin-top:10px;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+    }
+    .answers .big{
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #dff1ff;
+    }
+    .pill{
+      display:inline-block;
+      padding:2px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      margin-left: 8px;
+      font-size:.85rem;
+      color: var(--muted);
+      font-weight:700;
+    }
+    ul{ margin: 8px 0 0 18px; }
+    code{ color:#dff1ff; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Question</h1>
+      <div class="q">
+        The equation <span class="math">(x − 18)(x + 28) = 47</span> has two integer solutions.
+        Solve the equation <b>without expanding</b> the expression on the left-hand side.
+      </div>
+    </div>
+
+    <!-- PRIME HINT METHOD -->
+    <div class="card">
+      <h2 style="margin:0 0 8px;">Method 1: Prime-factor (fastest)</h2>
+      <div class="hint">
+        Hint: <b>47 is prime</b>. So if <span class="math">(x − 18)(x + 28) = 47</span> with integers,
+        then <span class="math">x − 18</span> and <span class="math">x + 28</span> must be one of:
+        <span class="math">(1,47)</span>, <span class="math">(47,1)</span>, <span class="math">(−1,−47)</span>, <span class="math">(−47,−1)</span>.
+      </div>
+
+      <button type="button" data-reveal="prime">Reveal answers</button>
+      <div class="answers" id="ans-prime" aria-live="polite">
+        <div class="step">
+          Since <span class="math">(x + 28) − (x − 18) = 46</span>, the matching factor pair must differ by 46.
+          The pairs for 47 that differ by 46 are <span class="math">(1,47)</span> and <span class="math">(−47,−1)</span>.
+        </div>
+        <div class="step">
+          <b>Case A:</b> <span class="math">x − 18 = 1</span> and <span class="math">x + 28 = 47</span> ⟹ <span class="math">x = 19</span>.
+        </div>
+        <div class="step">
+          <b>Case B:</b> <span class="math">x − 18 = −47</span> and <span class="math">x + 28 = −1</span> ⟹ <span class="math">x = −29</span>.
+        </div>
+        <div class="big">Solutions: <span class="math">x = 19</span> or <span class="math">x = −29</span>.</div>
+      </div>
+    </div>
+
+    <!-- DIFFERENCE OF TWO SQUARES -->
+    <div class="card">
+      <h2 style="margin:0 0 8px;">Method 2: Difference of two squares</h2>
+      <div class="hint">
+        Hint: write each bracket as “something − 23” and “the same something + 23”.
+        The difference is 46, so half of that is 23.
+      </div>
+
+      <button type="button" data-reveal="dos">Reveal answers</button>
+      <div class="answers" id="ans-dos" aria-live="polite">
+        <div class="step">
+          Observe:
+          <span class="math">x − 18 = (x + 5) − 23</span>, and
+          <span class="math">x + 28 = (x + 5) + 23</span>.
+        </div>
+        <div class="step">
+          So
+          <span class="math">(x − 18)(x + 28) = ((x + 5) − 23)((x + 5) + 23)</span>
+          <span class="pill">a−b · a+b</span>
+        </div>
+        <div class="step">
+          Use <span class="math">(a − b)(a + b) = a² − b²</span> with <span class="math">a = x + 5</span>, <span class="math">b = 23</span>:
+          <br/>
+          <span class="math">(x + 5)² − 23² = 47</span>
+          <br/>
+          <span class="math">(x + 5)² = 47 + 529 = 576</span>
+          <br/>
+          <span class="math">x + 5 = ±24</span>
+        </div>
+        <div class="big">Solutions: <span class="math">x = 19</span> or <span class="math">x = −29</span>.</div>
+      </div>
+    </div>
+
+    <!-- MIDPOINT METHOD -->
+    <div class="card">
+      <h2 style="margin:0 0 8px;">Method 3: Midpoint / “average of factors”</h2>
+      <div class="hint">
+        Hint: the two factors are 46 apart, so their midpoint is their average.
+        The average of <span class="math">(x − 18)</span> and <span class="math">(x + 28)</span> is <span class="math">x + 5</span>.
+      </div>
+
+      <button type="button" data-reveal="mid">Reveal answers</button>
+      <div class="answers" id="ans-mid" aria-live="polite">
+        <div class="step">
+          The two factors differ by 46, so each is 23 away from their midpoint.
+          The midpoint is:
+          <br/>
+          <span class="math">m = ((x − 18) + (x + 28))/2 = x + 5</span>.
+        </div>
+        <div class="step">
+          So the factors are <span class="math">m − 23</span> and <span class="math">m + 23</span>, hence
+          <br/>
+          <span class="math">(m − 23)(m + 23) = 47</span>
+          <br/>
+          <span class="math">m² − 23² = 47</span>
+          <br/>
+          <span class="math">m² = 576</span>
+          <br/>
+          <span class="math">m = ±24</span>
+        </div>
+        <div class="step">
+          Since <span class="math">m = x + 5</span>, we get:
+          <br/>
+          <span class="math">x + 5 = 24 ⟹ x = 19</span>
+          <br/>
+          <span class="math">x + 5 = −24 ⟹ x = −29</span>
+        </div>
+        <div class="big">Solutions: <span class="math">x = 19</span> or <span class="math">x = −29</span>.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Why all three methods are really the same idea</summary>
+        <div class="step">
+          The “prime method” uses the fact that 47 has only ±(1,47) as integer factor pairs, and the two brackets are forced to be those values.
+          <br/><br/>
+          The other two methods notice the brackets are symmetric around <span class="math">x + 5</span>:
+          <span class="math">(x + 5) − 23</span> and <span class="math">(x + 5) + 23</span>,
+          so the product becomes a difference of squares.
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    // Simple reveal system for the three buttons
+    (function(){
+      const map = {
+        prime: "ans-prime",
+        dos: "ans-dos",
+        mid: "ans-mid"
+      };
+
+      document.querySelectorAll("button[data-reveal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-reveal");
+          const id = map[key];
+          const box = document.getElementById(id);
+          const isOpen = box.style.display === "block";
+          box.style.display = isOpen ? "none" : "block";
+          btn.textContent = isOpen ? "Reveal answers" : "Hide answers";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
